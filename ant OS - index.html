@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d12">
+<title>AntZadEn OS 1.0</title>
+<style>
+:root{--accent:#42e6b5;--accent2:#388cff;--bg:#080d12;--panel:#111a23;--text:#f2f7fa;--muted:#8293a3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#14232b,#05090d 65%);color:var(--text);font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.device{width:min(100%,390px);height:min(790px,calc(100vh - 36px));min-height:560px;background:var(--bg);border:1px solid #253744;border-radius:30px;overflow:hidden;position:relative;box-shadow:0 25px 90px #000b,0 0 35px #42e6b511}
+.status{height:34px;padding:10px 19px 0;display:flex;justify-content:space-between;color:#a9bac6;font-size:11px}.status-right{color:var(--accent)}
+.screen{height:calc(100% - 34px);overflow-y:auto;padding:17px 18px 85px;scrollbar-width:none}.screen::-webkit-scrollbar{display:none}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.brand{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#061017;font-size:23px;font-weight:900;box-shadow:0 0 22px #42e6b533}
+.brand-title{font-weight:800;letter-spacing:.3px}.brand-sub{font-size:10px;color:var(--muted);margin-top:3px}.wifi{border:1px solid #253b45;border-radius:20px;padding:7px 10px;color:var(--accent);font-size:10px}
+.greeting{font-size:13px;color:var(--muted);margin-bottom:7px}.clock{font-size:48px;font-weight:700;letter-spacing:-2px}.date{font-size:12px;color:var(--muted);margin-top:4px}
+.section-title{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin:27px 0 13px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.app{border:1px solid #20313d;background:linear-gradient(145deg,#14212b,#0d151d);border-radius:18px;padding:15px 7px 13px;text-align:center;transition:.18s}.app:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 7px 22px #42e6b51a}.app-icon{font-size:25px;margin-bottom:9px}.app-name{font-size:11px;font-weight:600}
+.card{background:var(--panel);border:1px solid #20313d;border-radius:18px;padding:15px;margin-top:12px}.card-title{font-size:13px;font-weight:700;margin-bottom:7px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.bottom{position:absolute;bottom:0;left:0;right:0;height:65px;background:#0b131bea;backdrop-filter:blur(15px);border-top:1px solid #20313d;display:flex;align-items:center;justify-content:space-around}.nav{border:0;background:transparent;color:#8293a3;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 18px}.nav b{font-size:19px}.nav.active{color:var(--accent)}
+.page-head{display:flex;align-items:center;gap:12px;margin:3px 0 22px}.back{border:1px solid #2a3c48;background:#111b24;border-radius:12px;padding:9px 12px}.page-head h2{font-size:20px;margin:0}
+.action{border:0;border-radius:12px;background:linear-gradient(110deg,var(--accent),var(--accent2));color:#061017;font-weight:700;padding:11px 15px}.secondary{border:1px solid #304451;background:#14212b;border-radius:12px;padding:10px 13px}
+input,textarea{width:100%;border:1px solid #304451;background:#091119;color:var(--text);border-radius:12px;padding:12px;outline:none}textarea{resize:vertical;min-height:160px;line-height:1.5}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #24333d;font-size:13px}.swatches{display:flex;gap:9px}.swatch{width:25px;height:25px;border:2px solid #fff5;border-radius:50%;padding:0}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:13px}.calc button{padding:16px 5px;border:1px solid #263b48;border-radius:13px;background:#14212b;font-size:17px}.calc button.operator{color:var(--accent)}.calc-display{font-size:30px;text-align:right;padding:17px 10px;min-height:65px;overflow:hidden}
+.game-score{font-size:42px;font-weight:800;color:var(--accent);text-align:center;margin:22px}
+.boot{position:absolute;inset:0;background:radial-gradient(circle at center,#142b30,#070c11 65%);z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}.boot.hide{opacity:0;pointer-events:none}.boot-logo{width:82px;height:82px;border-radius:27px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#061017;font-size:53px;font-weight:900;box-shadow:0 0 55px #42e6b555}.boot h1{font-size:21px;letter-spacing:2px;margin:23px 0 7px}.boot p{color:var(--muted);font-size:11px;letter-spacing:2px}.loader{width:130px;height:3px;background:#20313d;border-radius:5px;margin-top:25px;overflow:hidden}.loader:after{content:"";display:block;width:45%;height:100%;background:var(--accent);animation:load 1.5s ease-in-out infinite}@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+.hidden{display:none!important}.small{font-size:10px;color:var(--muted)}@media(max-height:650px){.device{height:calc(100vh - 20px)}.screen{padding-top:10px}.clock{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="status"><span id="status-time">12:00</span><span class="status-right">● Wi-Fi DEMO　▰ 100%</span></div>
+  <main class="screen" id="screen">
+    <section id="home">
+      <div class="header"><div class="brand"><div class="logo">A</div><div><div class="brand-title">AntZadEn OS</div><div class="brand-sub">TECHNOLOGIE OŽÍVÁ.</div></div></div><div class="wifi">● ONLINE DEMO</div></div>
+      <div class="greeting" id="greeting">Vítej zpět</div><div class="clock" id="clock">12:00</div><div class="date" id="date">Načítám datum…</div>
+      <div class="section-title">Aplikace</div>
+      <div class="apps">
+        <button class="app" onclick="openApp('notes')"><div class="app-icon">📝</div><div class="app-name">Poznámky</div></button>
+        <button class="app" onclick="openApp('calc')"><div class="app-icon">🧮</div><div class="app-name">Kalkulačka</div></button>
+        <button class="app" onclick="openApp('game')"><div class="app-icon">🎮</div><div class="app-name">Hry</div></button>
+        <button class="app" onclick="openApp('settings')"><div class="app-icon">⚙️</div><div class="app-name">Nastavení</div></button>
+        <button class="app" onclick="openApp('about')"><div class="app-icon">ℹ️</div><div class="app-name">O systému</div></button>
+      </div>
+      <div class="section-title">Stav zařízení</div>
+      <div class="card"><div class="card-title">✨ AntZadEn OS 1.0</div><div class="muted">Vítej ve svém vlastním systému. Toto je interaktivní HTML prototyp připravený k testování na počítači.</div></div>
+    </section>
+    <section id="notes" class="hidden">
+      <div class="page-head"><button class="back" onclick="goHome()">←</button><h2>Poznámky</h2></div>
+      <div class="muted" style="margin-bottom:12px">Tvoje poznámky se ukládají v tomto prohlížeči.</div>
+      <textarea id="noteText" placeholder="Napiš si poznámku..."></textarea>
+      <div style="display:flex;gap:9px;margin-top:12px"><button class="action" onclick="saveNotes()">Uložit poznámky</button><button class="secondary" onclick="clearNotes()">Vymazat</button></div><p id="noteStatus" class="small"></p>
+    </section>
+    <section id="calc" class="hidden">
+      <div class="page-head"><button class="back" onclick="goHome()">←</button><h2>Kalkulačka</h2></div>
+      <div class="card"><div class="calc-display" id="calcDisplay">0</div><div class="calc">
+        <button onclick="calcInput('7')">7</button><button onclick="calcInput('8')">8</button><button onclick="calcInput('9')">9</button><button class="operator" onclick="calcInput('/')">÷</button>
+        <button onclick="calcInput('4')">4</button><button onclick="calcInput('5')">5</button><button onclick="calcInput('6')">6</button><button class="operator" onclick="calcInput('*')">×</button>
+        <button onclick="calcInput('1')">1</button><button onclick="calcInput('2')">2</button><button onclick="calcInput('3')">3</button><button class="operator" onclick="calcInput('-')">−</button>
+        <button onclick="calcClear()">C</button><button onclick="calcInput('0')">0</button><button onclick="calcInput('.')">.</button><button class="operator" onclick="calcInput('+')">+</button>
+        <button style="grid-column:span 4;color:var(--accent)" onclick="calcEqual()">=</button>
+      </div></div>
+    </section>
+    <section id="game" class="hidden">
+      <div class="page-head"><button class="back" onclick="goHome()">←</button><h2>AntZadEn Clicker</h2></div>
+      <div class="card"><div class="muted" style="text-align:center">Klikáním sbírej body!</div><div class="game-score" id="score">0</div><button class="action" style="width:100%;padding:20px" onclick="addPoint()">⚡ KLIKNOUT</button><button class="secondary" style="width:100%;margin-top:10px" onclick="resetScore()">Reset hry</button></div>
+    </section>
+    <section id="settings" class="hidden">
+      <div class="page-head"><button class="back" onclick="goHome()">←</button><h2>Nastavení</h2></div>
+      <div class="card"><div class="card-title">Vzhled systému</div><div class="setting-row"><span>Barva motivu</span><div class="swatches">
+        <button class="swatch" style="background:#42e6b5" aria-label="Zelená" onclick="setTheme('#42e6b5','#388cff')"></button>
+        <button class="swatch" style="background:#5798ff" aria-label="Modrá" onclick="setTheme('#5798ff','#8b65ff')"></button>
+        <button class="swatch" style="background:#28d6d6" aria-label="Tyrkysová" onclick="setTheme('#28d6d6','#347bff')"></button>
+      </div></div><div class="setting-row"><span>Verze systému</span><span class="small">1.0 DEMO</span></div><div class="setting-row"><span>Vývojář</span><span class="small">AntZadEn</span></div></div>
+      <div class="card"><div class="card-title">Upozornění</div><div class="muted">Wi-Fi, Bluetooth a hardware displeje jsou v tomto prototypu pouze demonstrační prvky. Nastavení vzhledu funguje v této stránce.</div></div>
+    </section>
+    <section id="about" class="hidden">
+      <div class="page-head"><button class="back" onclick="goHome()">←</button><h2>O systému</h2></div>
+      <div class="card" style="text-align:center;padding:25px"><div class="logo" style="width:65px;height:65px;margin:auto;font-size:39px">A</div><h2>AntZadEn OS</h2><div class="muted">Verze 1.0 · HTML prototyp</div><p class="muted">Technologie ožívá.</p></div>
+      <div class="card"><div class="setting-row"><span>Název</span><b>AntZadEn OS</b></div><div class="setting-row"><span>Verze</span><b>1.0</b></div><div class="setting-row"><span>Platforma</span><b>Webový prototyp</b></div><div class="setting-row"><span>Autor</span><b>AntZadEn</b></div></div>
+      <p class="small" style="text-align:center;margin-top:20px">© AntZadEn · Technologie ožívá.</p>
+    </section>
+  </main>
+  <nav class="bottom"><button class="nav active" id="nav-home" onclick="goHome()"><b>⌂</b>Domů</button><button class="nav" onclick="openApp('settings')"><b>⚙</b>Nastavení</button><button class="nav" onclick="restartOS()"><b>↻</b>Restart</button></nav>
+  <div class="boot" id="boot"><div class="boot-logo">A</div><h1>AntZadEn OS</h1><p>TECHNOLOGIE OŽÍVÁ.</p><div class="loader"></div></div>
+</div>
+<script>
+const pages=['home','notes','calc','game','settings','about'];
+function showPage(id){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));document.getElementById('nav-home').classList.toggle('active',id==='home');document.getElementById('screen').scrollTop=0}
+function openApp(id){showPage(id)}
+function goHome(){showPage('home')}
+function restartOS(){const b=document.getElementById('boot');b.classList.remove('hide');setTimeout(()=>b.classList.add('hide'),1600);goHome()}
+function updateClock(){const d=new Date();const time=d.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'});document.getElementById('clock').textContent=time;document.getElementById('status-time').textContent=time;document.getElementById('date').textContent=d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('greeting').textContent=d.getHours()<11?'Dobré ráno':d.getHours()<18?'Hezký den':'Dobrý večer'}
+updateClock();setInterval(updateClock,1000);setTimeout(()=>document.getElementById('boot').classList.add('hide'),1700);
+const note=document.getElementById('noteText');note.value=localStorage.getItem('antzaden-notes')||'';
+function saveNotes(){localStorage.setItem('antzaden-notes',note.value);document.getElementById('noteStatus').textContent='✓ Poznámky byly uloženy.'}
+function clearNotes(){if(confirm('Opravdu vymazat všechny poznámky?')){note.value='';localStorage.removeItem('antzaden-notes');document.getElementById('noteStatus').textContent='Poznámky byly vymazány.'}}
+function setTheme(a,b){document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent2',b);localStorage.setItem('antzaden-theme',a+'|'+b)}
+const savedTheme=localStorage.getItem('antzaden-theme');if(savedTheme){const [a,b]=savedTheme.split('|');setTheme(a,b)}
+let expression='';function calcInput(v){if(expression.length>24)return;expression+=v;document.getElementById('calcDisplay').textContent=expression}
+function calcClear(){expression='';document.getElementById('calcDisplay').textContent='0'}
+function calcEqual(){if(!expression)return;try{if(!/^[0-9+*/(). -]+$/.test(expression))throw Error();const result=Function('"use strict";return ('+expression+')')();if(!Number.isFinite(result))throw Error();expression=String(Math.round(result*1e8)/1e8);document.getElementById('calcDisplay').textContent=expression}catch(e){document.getElementById('calcDisplay').textContent='Chyba';expression=''}}
+let score=0;function addPoint(){score++;document.getElementById('score').textContent=score}function resetScore(){score=0;document.getElementById('score').textContent=score}
+</script>
+</body>
+</html>
